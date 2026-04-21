@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sardoba – Premium restoran va tadbirlar zali. Toshkent, Chingiz Aytmatov ko'chasi, 52. To'yxona, uchrashuv xonalari.">
+<meta name="keywords" content="Sardoba restoran, to'yxona Toshkent, tadbirlar zali, wedding hall Tashkent">
+<title>Sardoba – Premium Restaurant & Event Venue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --sand: #E8DEC9;
+    --gold: #B8965A;
+    --gold-light: #D4AA6A;
+    --dark: #1A1714;
+    --charcoal: #2C2820;
+    --muted: #7A7065;
+    --white: #FDFBF7;
+    --border: rgba(184,150,90,0.2);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--white);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  .serif { font-family: 'Cormorant Garamond', serif; }
+  h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 300; line-height: 1.1; }
+  h1 { font-size: clamp(3rem, 8vw, 7rem); letter-spacing: -0.02em; }
+  h2 { font-size: clamp(2.2rem, 5vw, 4rem); }
+  h3 { font-size: clamp(1.4rem, 3vw, 2rem); }
+
+  .label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 0 2.5rem;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.5s, backdrop-filter 0.5s, box-shadow 0.5s;
+  }
+
+  header.scrolled {
+    background: rgba(253,251,247,0.96);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 var(--border);
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: var(--white);
+    text-decoration: none;
+    transition: color 0.4s;
+  }
+  header.scrolled .logo { color: var(--dark); }
+
+  nav { display: flex; align-items: center; gap: 2.5rem; }
+
+  nav a {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  nav a:hover { color: var(--gold-light); }
+  header.scrolled nav a { color: var(--muted); }
+  header.scrolled nav a:hover { color: var(--gold); }
+
+  .lang-switcher {
+    display: flex;
+    gap: 0.5rem;
+    border-left: 1px solid rgba(255,255,255,0.25);
+    padding-left: 1.5rem;
+  }
+  header.scrolled .lang-switcher { border-left-color: var(--border); }
+
+  .lang-btn {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: rgba(255,255,255,0.6);
+    padding: 0.25rem 0.4rem;
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .lang-btn.active, .lang-btn:hover { color: var(--gold-light); }
+  header.scrolled .lang-btn { color: var(--muted); }
+  header.scrolled .lang-btn.active,
+  header.scrolled .lang-btn:hover { color: var(--gold); }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 1.5px;
+    background: var(--white);
+    transition: all 0.3s;
+  }
+  header.scrolled .hamburger span { background: var(--dark); }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&q=80');
+    background-size: cover;
+    background-position: center 40%;
+    transform: scale(1.05);
+    animation: heroZoom 12s ease-out forwards;
+  }
+
+  @keyframes heroZoom {
+    to { transform: scale(1); }
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(26,23,20,0.85) 0%, rgba(26,23,20,0.3) 50%, transparent 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    padding: 0 5vw 8vh;
+    max-width: 900px;
+    animation: fadeUp 1.2s 0.3s both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+
+  .hero-title {
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-sub {
+    color: rgba(255,255,255,0.7);
+    font-size: 1rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+    line-height: 1.7;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.9rem 2.2rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.35s;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--white);
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.5);
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: var(--white); }
+
+  .btn-dark {
+    background: var(--dark);
+    color: var(--white);
+  }
+  .btn-dark:hover { background: var(--charcoal); transform: translateY(-2px); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    right: 5vw;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    animation: fadeUp 1s 1.2s both;
+  }
+  .scroll-hint::before {
+    content: '';
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.4));
+    display: block;
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 8rem 5vw; }
+
+  .section-head {
+    margin-bottom: 4rem;
+  }
+
+  .section-head .label {
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-img-wrap {
+    position: relative;
+    aspect-ratio: 4/5;
+    overflow: hidden;
+  }
+
+  .about-img-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+  }
+  .about-img-wrap:hover img { transform: scale(1.04); }
+
+  .about-img-accent {
+    position: absolute;
+    bottom: -2rem; right: -2rem;
+    width: 55%;
+    aspect-ratio: 1;
+    border: 1px solid var(--gold);
+    z-index: -1;
+  }
+
+  .about-text h2 { margin-bottom: 1.5rem; color: var(--charcoal); }
+  .about-text p {
+    color: var(--muted);
+    line-height: 1.85;
+    font-size: 0.95rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    color: var(--gold);
+    font-weight: 300;
+    line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.4rem;
+    display: block;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--white); }
+
+  .services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .service-card {
+    position: relative;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .service-card img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s cubic-bezier(0.25,0.46,0.45,0.94);
+  }
+  .service-card:hover img { transform: scale(1.08); }
+
+  .service-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(26,23,20,0.9) 0%, rgba(26,23,20,0.2) 50%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2rem;
+  }
+
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    color: rgba(255,255,255,0.08);
+    line-height: 1;
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+  }
+
+  .service-overlay .label { margin-bottom: 0.6rem; }
+  .service-overlay h3 { color: var(--white); margin-bottom: 0.8rem; }
+  .service-overlay p {
+    color: rgba(255,255,255,0.65);
+    font-size: 0.82rem;
+    line-height: 1.65;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease, opacity 0.4s;
+    opacity: 0;
+  }
+  .service-card:hover .service-overlay p { max-height: 100px; opacity: 1; }
+
+  /* ── GALLERY ── */
+  #gallery { background: var(--dark); padding: 8rem 0; }
+
+  .gallery-head {
+    padding: 0 5vw;
+    margin-bottom: 3rem;
+  }
+  .gallery-head h2 { color: var(--white); }
+  .gallery-head .label { color: var(--gold); }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 280px);
+    gap: 3px;
+    padding: 0 3px;
+  }
+
+  .gallery-item {
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  .gallery-item:nth-child(4) { grid-column: span 2; }
+
+  .gallery-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+  }
+  .gallery-item:hover img { transform: scale(1.06); }
+
+  .gallery-item-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(26,23,20,0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.4s;
+  }
+  .gallery-item:hover .gallery-item-overlay { background: rgba(26,23,20,0.4); }
+
+  .gallery-plus {
+    color: var(--white);
+    font-size: 2rem;
+    font-weight: 200;
+    opacity: 0;
+    transform: scale(0.7);
+    transition: all 0.35s;
+  }
+  .gallery-item:hover .gallery-plus { opacity: 1; transform: scale(1); }
+
+  /* ── LIGHTBOX ── */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    z-index: 999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .lightbox.open { display: flex; }
+
+  .lightbox img {
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+    animation: fadeUp 0.3s ease;
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: 2rem; right: 2rem;
+    color: rgba(255,255,255,0.7);
+    font-size: 2rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+    line-height: 1;
+    transition: color 0.3s;
+  }
+  .lightbox-close:hover { color: var(--white); }
+
+  .lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255,255,255,0.6);
+    font-size: 2rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 1rem;
+    transition: color 0.3s;
+  }
+  .lightbox-nav:hover { color: var(--white); }
+  .lightbox-prev { left: 1rem; }
+  .lightbox-next { right: 1rem; }
+
+  /* ── MENU ── */
+  #menu { background: var(--cream); }
+
+  .menu-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: end;
+    margin-bottom: 4rem;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .menu-card {
+    background: var(--white);
+    overflow: hidden;
+    transition: transform 0.4s, box-shadow 0.4s;
+  }
+  .menu-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+
+  .menu-img {
+    aspect-ratio: 4/3;
+    overflow: hidden;
+  }
+  .menu-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+  .menu-card:hover .menu-img img { transform: scale(1.05); }
+
+  .menu-info {
+    padding: 1.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .menu-info h3 { font-size: 1.2rem; margin-bottom: 0.4rem; }
+  .menu-info p { font-size: 0.8rem; color: var(--muted); line-height: 1.5; margin-bottom: 0.8rem; }
+  .menu-price { color: var(--gold); font-size: 0.85rem; letter-spacing: 0.05em; }
+
+  .menu-cta { text-align: center; }
+
+  /* ── REVIEWS ── */
+  #reviews {
+    background: var(--white);
+    overflow: hidden;
+  }
+
+  .reviews-track {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .review-card {
+    padding: 2.5rem;
+    border: 1px solid var(--border);
+    position: relative;
+    transition: border-color 0.4s, transform 0.4s;
+  }
+  .review-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+
+  .review-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    color: var(--gold);
+    opacity: 0.3;
+    line-height: 0.5;
+    margin-bottom: 1rem;
+  }
+
+  .review-text {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--muted);
+    margin-bottom: 1.8rem;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+  }
+
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .review-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .review-name { font-size: 0.8rem; font-weight: 500; color: var(--dark); letter-spacing: 0.05em; }
+  .review-date { font-size: 0.7rem; color: var(--muted); margin-top: 0.2rem; }
+
+  .stars { color: var(--gold); font-size: 0.7rem; letter-spacing: 0.15em; margin-bottom: 0.3rem; }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 0;
+    padding: 0;
+  }
+
+  .contact-info {
+    padding: 8rem 5vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .contact-info h2 { margin-bottom: 2.5rem; }
+
+  .contact-detail {
+    margin-bottom: 2rem;
+  }
+  .contact-detail .label { margin-bottom: 0.5rem; display: block; }
+  .contact-detail p, .contact-detail a {
+    font-size: 1.05rem;
+    color: var(--charcoal);
+    text-decoration: none;
+    line-height: 1.6;
+  }
+  .contact-detail a:hover { color: var(--gold); }
+
+  .contact-map {
+    min-height: 500px;
+    position: relative;
+  }
+  .contact-map iframe {
+    width: 100%; height: 100%;
+    border: none;
+    display: block;
+    filter: grayscale(20%) contrast(95%);
+  }
+
+  /* ── BOOKING CTA ── */
+  #booking-cta {
+    background: var(--dark);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 10rem 5vw;
+  }
+
+  .cta-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1600&q=70');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.18;
+  }
+
+  #booking-cta .label { color: var(--gold); margin-bottom: 1.5rem; display: block; }
+  #booking-cta h2 { color: var(--white); margin-bottom: 1.5rem; }
+  #booking-cta p { color: rgba(255,255,255,0.6); font-size: 1rem; margin-bottom: 3rem; max-width: 500px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+
+  .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; }
+
+  .btn-whatsapp {
+    background: #25D366;
+    color: var(--white);
+    padding: 1rem 2.5rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    transition: all 0.35s;
+  }
+  .btn-whatsapp:hover { background: #20c55d; transform: translateY(-2px); }
+
+  .btn-telegram {
+    background: #229ED9;
+    color: var(--white);
+    padding: 1rem 2.5rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    transition: all 0.35s;
+  }
+  .btn-telegram:hover { background: #1a8ec5; transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal);
+    padding: 4rem 5vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: var(--white);
+  }
+
+  footer p {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.08em;
+  }
+
+  footer a { color: var(--gold); text-decoration: none; }
+  footer a:hover { color: var(--gold-light); }
+
+  /* ── MOBILE NAV ── */
+  .mobile-nav {
+    position: fixed;
+    inset: 0;
+    background: var(--dark);
+    z-index: 99;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    transform: translateX(100%);
+    transition: transform 0.5s cubic-bezier(0.77,0,0.175,1);
+  }
+  .mobile-nav.open { transform: translateX(0); }
+  .mobile-nav a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.3s;
+  }
+  .mobile-nav a:hover { color: var(--gold-light); }
+
+  /* ── ANIMATE ON SCROLL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.15s; }
+  .reveal-delay-2 { transition-delay: 0.3s; }
+  .reveal-delay-3 { transition-delay: 0.45s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-grid { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 220px); }
+    .gallery-item:nth-child(1) { grid-column: span 2; }
+    .gallery-item:nth-child(4) { grid-column: span 1; }
+    #contact { grid-template-columns: 1fr; }
+    .contact-map { min-height: 350px; }
+    .menu-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    header { padding: 0 1.5rem; }
+    nav { display: none; }
+    .hamburger { display: flex; }
+    #about { grid-template-columns: 1fr; gap: 3rem; }
+    .about-img-accent { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .service-card { aspect-ratio: 16/10; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item { aspect-ratio: 1; }
+    .gallery-item:nth-child(1) { grid-column: span 2; aspect-ratio: 2/1; }
+    .gallery-item:nth-child(4) { grid-column: span 1; }
+    .menu-intro { grid-template-columns: 1fr; gap: 2rem; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .reviews-track { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+    section { padding: 5rem 5vw; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-content { padding-bottom: 5vh; }
+    .hero-cta { flex-direction: column; }
+    .btn { text-align: center; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-item:nth-child(1), .gallery-item:nth-child(4) { grid-column: span 1; aspect-ratio: 4/3; }
+    .services-header { flex-direction: column; align-items: flex-start; }
+  }
+
+  /* Hidden language content */
+  [data-lang] { display: none; }
+  [data-lang].active { display: block; }
+  span[data-lang] { display: none; }
+  span[data-lang].active { display: inline; }
+</style>
+</head>
+<body>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <button class="lightbox-nav lightbox-prev" onclick="lightboxNav(-1)">&#8592;</button>
+  <img id="lightbox-img" src="" alt="">
+  <button class="lightbox-nav lightbox-next" onclick="lightboxNav(1)">&#8594;</button>
+</div>
+
+<!-- HEADER -->
+<header id="main-header">
+  <a href="#hero" class="logo">SARDOBA</a>
+  <nav>
+    <a href="#about"><span data-lang="uz" class="active">Haqimizda</span><span data-lang="ru">О нас</span><span data-lang="en">About</span></a>
+    <a href="#services"><span data-lang="uz" class="active">Xizmatlar</span><span data-lang="ru">Услуги</span><span data-lang="en">Services</span></a>
+    <a href="#gallery"><span data-lang="uz" class="active">Galereya</span><span data-lang="ru">Галерея</span><span data-lang="en">Gallery</span></a>
+    <a href="#menu"><span data-lang="uz" class="active">Menyu</span><span data-lang="ru">Меню</span><span data-lang="en">Menu</span></a>
+    <a href="#contact"><span data-lang="uz" class="active">Aloqa</span><span data-lang="ru">Контакт</span><span data-lang="en">Contact</span></a>
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('uz')">UZ</button>
+      <button class="lang-btn" onclick="setLang('ru')">RU</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+  </nav>
+  <button class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about" onclick="closeMobileNav()"><span data-lang="uz" class="active">Haqimizda</span><span data-lang="ru">О нас</span><span data-lang="en">About</span></a>
+  <a href="#services" onclick="closeMobileNav()"><span data-lang="uz" class="active">Xizmatlar</span><span data-lang="ru">Услуги</span><span data-lang="en">Services</span></a>
+  <a href="#gallery" onclick="closeMobileNav()"><span data-lang="uz" class="active">Galereya</span><span data-lang="ru">Галерея</span><span data-lang="en">Gallery</span></a>
+  <a href="#menu" onclick="closeMobileNav()"><span data-lang="uz" class="active">Menyu</span><span data-lang="ru">Меню</span><span data-lang="en">Menu</span></a>
+  <a href="#contact" onclick="closeMobileNav()"><span data-lang="uz" class="active">Aloqa</span><span data-lang="ru">Контакт</span><span data-lang="en">Contact</span></a>
+  <div class="lang-switcher" style="border-left:none;padding-left:0;gap:1rem;margin-top:1rem;">
+    <button class="lang-btn active" onclick="setLang('uz');closeMobileNav()">UZ</button>
+    <button class="lang-btn" onclick="setLang('ru');closeMobileNav()">RU</button>
+    <button class="lang-btn" onclick="setLang('en');closeMobileNav()">EN</button>
+  </div>
+</div>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-label">
+      <span data-lang="uz" class="active">Toshkent, 2014 yildan beri</span>
+      <span data-lang="ru">Ташкент, с 2014 года</span>
+      <span data-lang="en">Tashkent, since 2014</span>
+    </span>
+    <h1 class="hero-title">
+      <span data-lang="uz" class="active">Sardoba —<br><em>Premium</em><br>Restoran</span>
+      <span data-lang="ru">Sardoba —<br><em>Премиальный</em><br>Ресторан</span>
+      <span data-lang="en">Sardoba —<br><em>Premium</em><br>Restaurant</span>
+    </h1>
+    <p class="hero-sub">
+      <span data-lang="uz" class="active">Hashamatli muhit, nodir ta'm va unutilmas tadbirlar uchun ideal joy.</span>
+      <span data-lang="ru">Изысканная атмосфера, неповторимый вкус и идеальное место для незабываемых мероприятий.</span>
+      <span data-lang="en">A luxurious atmosphere, distinctive flavours, and the ideal setting for unforgettable events.</span>
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">
+        <span data-lang="uz" class="active">Stol band qilish</span>
+        <span data-lang="ru">Забронировать стол</span>
+        <span data-lang="en">Reserve a Table</span>
+      </a>
+      <a href="#booking-cta" class="btn btn-outline">
+        <span data-lang="uz" class="active">Tadbir buyurtma qilish</span>
+        <span data-lang="ru">Заказать мероприятие</span>
+        <span data-lang="en">Book an Event</span>
+      </a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="about-img-wrap reveal">
+    <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=900&q=80" alt="Sardoba interior">
+    <div class="about-img-accent"></div>
+  </div>
+  <div class="about-text">
+    <span class="label">
+      <span data-lang="uz" class="active">Bizning hikoyamiz</span>
+      <span data-lang="ru">Наша история</span>
+      <span data-lang="en">Our Story</span>
+    </span>
+    <h2 class="reveal">
+      <span data-lang="uz" class="active">Ta'm va go'zallikning uyg'unligi</span>
+      <span data-lang="ru">Гармония вкуса и красоты</span>
+      <span data-lang="en">Where Taste Meets Beauty</span>
+    </h2>
+    <p class="reveal reveal-delay-1">
+      <span data-lang="uz" class="active">Sardoba — bu shunchaki restoran emas. Bu yangi tajriba va xotiralar yashaydi-gan joy. Har bir detalda hashamat, har bir taomda mehr bor.</span>
+      <span data-lang="ru">Sardoba — это не просто ресторан. Это место, где рождаются новые впечатления и воспоминания. В каждой детали — роскошь, в каждом блюде — забота.</span>
+      <span data-lang="en">Sardoba is more than a restaurant. It is a place where new experiences and memories are born. Luxury is in every detail, care in every dish.</span>
+    </p>
+    <p class="reveal reveal-delay-2">
+      <span data-lang="uz" class="active">To'ylar, muhim uchrashuvlar yoki shunchaki yaqinlaringiz bilan ovqatlanish uchun — biz doim tayyor. 09:00 dan 23:00 gacha xizmatdamiz.</span>
+      <span data-lang="ru">Для свадеб, важных встреч или просто ужина с близкими — мы всегда готовы. Работаем с 09:00 до 23:00.</span>
+      <span data-lang="en">For weddings, important meetings, or simply dining with loved ones — we are always ready. Open from 09:00 to 23:00.</span>
+    </p>
+    <div class="about-stats">
+      <div class="reveal">
+        <span class="stat-num">10+</span>
+        <span class="stat-label">
+          <span data-lang="uz" class="active">Yil tajriba</span>
+          <span data-lang="ru">Лет опыта</span>
+          <span data-lang="en">Years of experience</span>
+        </span>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <span class="stat-num">500</span>
+        <span class="stat-label">
+          <span data-lang="uz" class="active">Mehmon sig'imi</span>
+          <span data-lang="ru">Мест для гостей</span>
+          <span data-lang="en">Guest capacity</span>
+        </span>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <span class="stat-num">80+</span>
+        <span class="stat-label">
+          <span data-lang="uz" class="active">Menyu taomi</span>
+          <span data-lang="ru">Блюд в меню</span>
+          <span data-lang="en">Menu dishes</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <div class="services-header">
+    <div>
+      <span class="label">
+        <span data-lang="uz" class="active">Xizmatlarimiz</span>
+        <span data-lang="ru">Наши услуги</span>
+        <span data-lang="en">Our Services</span>
+      </span>
+      <h2 class="reveal">
+        <span data-lang="uz" class="active">Har qanday tadbir<br>uchun joy</span>
+        <span data-lang="ru">Место для любого<br>мероприятия</span>
+        <span data-lang="en">A venue for every<br>occasion</span>
+      </h2>
+    </div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?w=800&q=80" alt="Restaurant">
+      <div class="service-overlay">
+        <span class="service-num">01</span>
+        <span class="label">
+          <span data-lang="uz" class="active">Restoran</span>
+          <span data-lang="ru">Ресторан</span>
+          <span data-lang="en">Restaurant</span>
+        </span>
+        <h3>
+          <span data-lang="uz" class="active">Milliy & Xalqaro taomlar</span>
+          <span data-lang="ru">Национальная & Мировая кухня</span>
+          <span data-lang="en">National & World Cuisine</span>
+        </h3>
+        <p>
+          <span data-lang="uz" class="active">Yuzseksindan ortiq milliy va xalqaro taomlar. Qulay muhit va professional xizmat.</span>
+          <span data-lang="ru">Более 80 блюд национальной и международной кухни. Уютная атмосфера и профессиональный сервис.</span>
+          <span data-lang="en">Over 80 national and international dishes. Cosy ambiance and professional service.</span>
+        </p>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80" alt="Wedding Hall">
+      <div class="service-overlay">
+        <span class="service-num">02</span>
+        <span class="label">
+          <span data-lang="uz" class="active">To'yxona</span>
+          <span data-lang="ru">Банкетный зал</span>
+          <span data-lang="en">Wedding Hall</span>
+        </span>
+        <h3>
+          <span data-lang="uz" class="active">Orzu to'yingiz</span>
+          <span data-lang="ru">Свадьба вашей мечты</span>
+          <span data-lang="en">Your Dream Wedding</span>
+        </h3>
+        <p>
+          <span data-lang="uz" class="active">500 kishigacha sig'im. Unutilmas bezatish va to'liq xizmat ko'rsatish paketi.</span>
+          <span data-lang="ru">Вместимость до 500 человек. Незабываемый декор и полный пакет услуг.</span>
+          <span data-lang="en">Capacity up to 500 guests. Unforgettable décor and full service packages.</span>
+        </p>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80" alt="Meeting Room">
+      <div class="service-overlay">
+        <span class="service-num">03</span>
+        <span class="label">
+          <span data-lang="uz" class="active">Uchrashuv xonasi</span>
+          <span data-lang="ru">Конференц-зал</span>
+          <span data-lang="en">Meeting Room</span>
+        </span>
+        <h3>
+          <span data-lang="uz" class="active">Biznes tadbirlar</span>
+          <span data-lang="ru">Деловые мероприятия</span>
+          <span data-lang="en">Corporate Events</span>
+        </h3>
+        <p>
+          <span data-lang="uz" class="active">Konferentsiyalar, taqdimotlar va treninglar uchun zamonaviy jihozlangan xona.</span>
+          <span data-lang="ru">Современно оснащённый зал для конференций, презентаций и тренингов.</span>
+          <span data-lang="en">A modern, fully equipped space for conferences, presentations and training sessions.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALLERY ── -->
+<section id="gallery">
+  <div class="gallery-head">
+    <span class="label">
+      <span data-lang="uz" class="active">Fotogalereya</span>
+      <span data-lang="ru">Фотогалерея</span>
+      <span data-lang="en">Photo Gallery</span>
+    </span>
+    <h2 class="reveal">
+      <span data-lang="uz" class="active">Sardobani ko'ring</span>
+      <span data-lang="ru">Познакомьтесь с Sardoba</span>
+      <span data-lang="en">Experience Sardoba</span>
+    </h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item" onclick="openLightbox(0)">
+      <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=1000&q=80" alt="Gallery 1" data-full="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=1400&q=90">
+      <div class="gallery-item-overlay"><span class="gallery-plus">+</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(1)">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80" alt="Gallery 2" data-full="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400&q=90">
+      <div class="gallery-item-overlay"><span class="gallery-plus">+</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(2)">
+      <img src="https://images.unsplash.com/photo-1485921325833-c519f76c4927?w=700&q=80" alt="Gallery 3" data-full="https://images.unsplash.com/photo-1485921325833-c519f76c4927?w=1400&q=90">
+      <div class="gallery-item-overlay"><span class="gallery-plus">+</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(3)">
+      <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1000&q=80" alt="Gallery 4" data-full="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1400&q=90">
+      <div class="gallery-item-overlay"><span class="gallery-plus">+</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(4)">
+      <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=700&q=80" alt="Gallery 5" data-full="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=1400&q=90">
+      <div class="gallery-item-overlay"><span class="gallery-plus">+</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(5)">
+      <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=700&q=80" alt="Gallery 6" data-full="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=1400&q=90">
+      <div class="gallery-item-overlay"><span class="gallery-plus">+</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MENU ── -->
+<section id="menu">
+  <div class="menu-intro">
+    <div>
+      <span class="label">
+        <span data-lang="uz" class="active">Bizning menyu</span>
+        <span data-lang="ru">Наше меню</span>
+        <span data-lang="en">Our Menu</span>
+      </span>
+      <h2 class="reveal">
+        <span data-lang="uz" class="active">Tavsiya etilgan<br>taomlar</span>
+        <span data-lang="ru">Фирменные<br>блюда</span>
+        <span data-lang="en">Featured<br>Dishes</span>
+      </h2>
+    </div>
+    <p style="color:var(--muted);line-height:1.8;font-size:0.95rem;">
+      <span data-lang="uz" class="active">Eng sara mahsulotlardan tayyorlangan milliy va xalqaro taomlar. Har bir taomda oshpazimizning mehri va mahorati bor. Narxlar: 35 000 – 60 000 so'm.</span>
+      <span data-lang="ru">Блюда национальной и международной кухни из лучших ингредиентов. В каждом блюде — мастерство и забота нашего шеф-повара. Цены: 35 000 – 60 000 сум.</span>
+      <span data-lang="en">National and international cuisine crafted from the finest ingredients. Every dish carries the skill and care of our head chef. Prices: 35,000 – 60,000 UZS.</span>
+    </p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card reveal">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80" alt="Plov">
+      </div>
+      <div class="menu-info">
+        <h3>
+          <span data-lang="uz" class="active">Sardoba Palov</span>
+          <span data-lang="ru">Плов Sardoba</span>
+          <span data-lang="en">Sardoba Plov</span>
+        </h3>
+        <p>
+          <span data-lang="uz" class="active">An'anaviy o'zbek plov, maxsus ziravorlar bilan.</span>
+          <span data-lang="ru">Традиционный узбекский плов с особыми специями.</span>
+          <span data-lang="en">Traditional Uzbek plov with special spices.</span>
+        </p>
+        <span class="menu-price">45 000 UZS</span>
+      </div>
+    </div>
+    <div class="menu-card reveal reveal-delay-1">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80" alt="Steak">
+      </div>
+      <div class="menu-info">
+        <h3>
+          <span data-lang="uz" class="active">Tand Kabob</span>
+          <span data-lang="ru">Тандырный кебаб</span>
+          <span data-lang="en">Tandoor Kebab</span>
+        </h3>
+        <p>
+          <span data-lang="uz" class="active">Tandirda pishirilgan mol go'shti, sabzavot garnirishli.</span>
+          <span data-lang="ru">Говядина из тандыра с гарниром из овощей.</span>
+          <span data-lang="en">Beef cooked in a tandoor oven with vegetable garnish.</span>
+        </p>
+        <span class="menu-price">55 000 UZS</span>
+      </div>
+    </div>
+    <div class="menu-card reveal reveal-delay-2">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=600&q=80" alt="Dessert">
+      </div>
+      <div class="menu-info">
+        <h3>
+          <span data-lang="uz" class="active">Premium Dessert</span>
+          <span data-lang="ru">Премиум десерт</span>
+          <span data-lang="en">Premium Dessert</span>
+        </h3>
+        <p>
+          <span data-lang="uz" class="active">Oshpazimiz tavsiya etadigan kunlik maxsus desert.</span>
+          <span data-lang="ru">Специальный десерт дня по рекомендации шеф-повара.</span>
+          <span data-lang="en">Daily special dessert recommended by our chef.</span>
+        </p>
+        <span class="menu-price">35 000 UZS</span>
+      </div>
+    </div>
+  </div>
+  <div class="menu-cta">
+    <a href="tel:+998712352447" class="btn btn-dark">
+      <span data-lang="uz" class="active">To'liq menyuni ko'rish</span>
+      <span data-lang="ru">Посмотреть полное меню</span>
+      <span data-lang="en">View Full Menu</span>
+    </a>
+  </div>
+</section>
+
+<!-- ── REVIEWS ── -->
+<section id="reviews">
+  <div class="section-head">
+    <span class="label">
+      <span data-lang="uz" class="active">Mijozlar fikri</span>
+      <span data-lang="ru">Отзывы клиентов</span>
+      <span data-lang="en">Guest Reviews</span>
+    </span>
+    <h2 class="reveal">
+      <span data-lang="uz" class="active">Ular nima deydi</span>
+      <span data-lang="ru">Что говорят гости</span>
+      <span data-lang="en">What Our Guests Say</span>
+    </h2>
+  </div>
+  <div class="reviews-track">
+    <div class="review-card reveal">
+      <div class="review-quote">"</div>
+      <div class="stars">★★★★★</div>
+      <p class="review-text">
+        <span data-lang="uz" class="active">To'yimizni Sardобада o'tkazdik — hammasi mukammal edi. Bezatish, taom, xizmat — barchasi eng yuqori darajada. Mehmonlarimiz hali ham gapirishadi!</span>
+        <span data-lang="ru">Провели свадьбу в Sardoba — всё было на высшем уровне. Декор, еда, обслуживание — безупречно. Гости до сих пор вспоминают!</span>
+        <span data-lang="en">We held our wedding at Sardoba — everything was perfect. Décor, food, service — all at the highest level. Our guests are still talking about it!</span>
+      </p>
+      <div class="review-author">
+        <img class="review-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Nodira">
+        <div>
+          <div class="review-name">Nodira Karimova</div>
+          <div class="review-date">Mart 2024</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-delay-1">
+      <div class="review-quote">"</div>
+      <div class="stars">★★★★★</div>
+      <p class="review-text">
+        <span data-lang="uz" class="active">Biznes uchrashuvimizni Sardoba uchrashuv zalida o'tkazdik. Jihozlar zamonaviy, atmosfera qulay va professional. Qo'shimcha xarajatsiz ajoyib xizmat.</span>
+        <span data-lang="ru">Провели деловую встречу в конференц-зале Sardoba. Оборудование современное, атмосфера уютная и профессиональная. Отличный сервис без лишних затрат.</span>
+        <span data-lang="en">We held a business meeting in Sardoba's conference room. Modern equipment, a comfortable and professional atmosphere. Excellent service without extra costs.</span>
+      </p>
+      <div class="review-author">
+        <img class="review-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Alisher">
+        <div>
+          <div class="review-name">Alisher Toshmatov</div>
+          <div class="review-date">Yanvar 2024</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-delay-2">
+      <div class="review-quote">"</div>
+      <div class="stars">★★★★★</div>
+      <p class="review-text">
+        <span data-lang="uz" class="active">Oilamiz bilan tez-tez kelamiz. Taomlar har doim mazali va yangi. Xizmat ko'rsatish tezi mukammal. Sardoba — Toshkentdagi eng yaxshi restoran!</span>
+        <span data-lang="ru">Часто приходим с семьёй. Еда всегда вкусная и свежая. Скорость обслуживания на высоте. Sardoba — лучший ресторан Ташкента!</span>
+        <span data-lang="en">We come here often with the family. The food is always delicious and fresh. Service speed is excellent. Sardoba is the best restaurant in Tashkent!</span>
+      </p>
+      <div class="review-author">
+        <img class="review-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Malika">
+        <div>
+          <div class="review-name">Malika Yusupova</div>
+          <div class="review-date">Fevral 2024</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="contact-info">
+    <span class="label">
+      <span data-lang="uz" class="active">Biz bilan bog'laning</span>
+      <span data-lang="ru">Свяжитесь с нами</span>
+      <span data-lang="en">Get in Touch</span>
+    </span>
+    <h2 class="reveal">
+      <span data-lang="uz" class="active">Bizni toping</span>
+      <span data-lang="ru">Найдите нас</span>
+      <span data-lang="en">Find Us</span>
+    </h2>
+    <div class="contact-detail">
+      <span class="label">
+        <span data-lang="uz" class="active">Manzil</span>
+        <span data-lang="ru">Адрес</span>
+        <span data-lang="en">Address</span>
+      </span>
+      <p>
+        <span data-lang="uz" class="active">Toshkent sh., Chingiz Aytmatov ko'chasi, 52</span>
+        <span data-lang="ru">г. Ташкент, ул. Чингиза Айтматова, 52</span>
+        <span data-lang="en">Tashkent, Chingiz Aytmatov Street, 52</span>
+      </p>
+    </div>
+    <div class="contact-detail">
+      <span class="label">
+        <span data-lang="uz" class="active">Telefon</span>
+        <span data-lang="ru">Телефон</span>
+        <span data-lang="en">Phone</span>
+      </span>
+      <a href="tel:+998712352447">+998 71 235 24 47</a>
+    </div>
+    <div class="contact-detail">
+      <span class="label">
+        <span data-lang="uz" class="active">Ish vaqti</span>
+        <span data-lang="ru">Часы работы</span>
+        <span data-lang="en">Working Hours</span>
+      </span>
+      <p>
+        <span data-lang="uz" class="active">Har kuni: 09:00 – 23:00</span>
+        <span data-lang="ru">Ежедневно: 09:00 – 23:00</span>
+        <span data-lang="en">Daily: 09:00 – 23:00</span>
+      </p>
+    </div>
+    <div class="contact-detail" style="margin-top:2rem;">
+      <a href="tel:+998712352447" class="btn btn-primary">
+        <span data-lang="uz" class="active">Qo'ng'iroq qilish</span>
+        <span data-lang="ru">Позвонить</span>
+        <span data-lang="en">Call Now</span>
+      </a>
+    </div>
+  </div>
+  <div class="contact-map">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2996.2!2d69.2835!3d41.2995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38ae8b0cc379e9c3%3A0xa5a56b89ada02d35!2sChingiz+Aytmatov+St+52%2C+Tashkent!5e0!3m2!1sen!2suz!4v1700000000000!5m2!1sen!2suz"
+      allowfullscreen="" loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Sardoba location">
+    </iframe>
+  </div>
+</section>
+
+<!-- ── BOOKING CTA ── -->
+<section id="booking-cta">
+  <div class="cta-bg"></div>
+  <span class="label">
+    <span data-lang="uz" class="active">Bugun band qiling</span>
+    <span data-lang="ru">Забронируйте сегодня</span>
+    <span data-lang="en">Book Today</span>
+  </span>
+  <h2 class="reveal">
+    <span data-lang="uz" class="active">Tadbiringizni<br>bizga ishoning</span>
+    <span data-lang="ru">Доверьте нам<br>ваше мероприятие</span>
+    <span data-lang="en">Entrust Your<br>Event to Us</span>
+  </h2>
+  <p>
+    <span data-lang="uz" class="active">To'ylar, biznes tadbirlar va xususiy ziyofatlar uchun hoziroq bog'laning. 24 soat ichida javob beramiz.</span>
+    <span data-lang="ru">Для свадеб, деловых мероприятий и частных банкетов свяжитесь с нами прямо сейчас. Ответим в течение 24 часов.</span>
+    <span data-lang="en">For weddings, corporate events and private banquets, get in touch right now. We respond within 24 hours.</span>
+  </p>
+  <div class="cta-buttons">
+    <a href="https://wa.me/998712352447" class="btn-whatsapp">WhatsApp</a>
+    <a href="https://t.me/sardoba_restaurant" class="btn-telegram">Telegram</a>
+    <a href="tel:+998712352447" class="btn btn-outline" style="padding:1rem 2.5rem;">
+      <span data-lang="uz" class="active">Telefon qilish</span>
+      <span data-lang="ru">Позвонить</span>
+      <span data-lang="en">Call Us</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">SARDOBA</div>
+  <p>
+    <span data-lang="uz" class="active">© 2024 Sardoba. Barcha huquqlar himoyalangan.</span>
+    <span data-lang="ru">© 2024 Sardoba. Все права защищены.</span>
+    <span data-lang="en">© 2024 Sardoba. All rights reserved.</span>
+  </p>
+  <p>
+    <a href="tel:+998712352447">+998 71 235 24 47</a>
+  </p>
+</footer>
+
+<script>
+  // ── LANGUAGE SWITCHER ──
+  let currentLang = 'uz';
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+
+    // Hide all lang elements
+    document.querySelectorAll('[data-lang]').forEach(el => {
+      el.classList.remove('active');
+    });
+
+    // Show selected lang
+    document.querySelectorAll(`[data-lang="${lang}"]`).forEach(el => {
+      el.classList.add('active');
+    });
+
+    // Update button states
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.remove('active');
+      if (btn.textContent.trim().toLowerCase() === lang) btn.classList.add('active');
+    });
+  }
+
+  // ── STICKY HEADER ──
+  const header = document.getElementById('main-header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ── MOBILE NAV ──
+  let navOpen = false;
+  function toggleMobileNav() {
+    navOpen = !navOpen;
+    document.getElementById('mobileNav').classList.toggle('open', navOpen);
+    const spans = document.querySelectorAll('.hamburger span');
+    if (navOpen) {
+      spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+      spans[1].style.opacity = '0';
+      spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+    } else {
+      spans.forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+    }
+  }
+  function closeMobileNav() {
+    navOpen = false;
+    document.getElementById('mobileNav').classList.remove('open');
+    document.querySelectorAll('.hamburger span').forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+  }
+
+  // ── GALLERY LIGHTBOX ──
+  const galleryImages = Array.from(document.querySelectorAll('.gallery-item img'));
+  let currentLbIndex = 0;
+
+  function openLightbox(index) {
+    currentLbIndex = index;
+    const src = galleryImages[index].getAttribute('data-full') || galleryImages[index].src;
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function lightboxNav(dir) {
+    currentLbIndex = (currentLbIndex + dir + galleryImages.length) % galleryImages.length;
+    const src = galleryImages[currentLbIndex].getAttribute('data-full') || galleryImages[currentLbIndex].src;
+    const img = document.getElementById('lightbox-img');
+    img.style.opacity = '0';
+    setTimeout(() => {
+      img.src = src;
+      img.style.opacity = '1';
+      img.style.transition = 'opacity 0.3s';
+    }, 150);
+  }
+
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === this) closeLightbox();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (!document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') lightboxNav(-1);
+    if (e.key === 'ArrowRight') lightboxNav(1);
+  });
+
+  // ── SCROLL REVEAL ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
